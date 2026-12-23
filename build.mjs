@@ -247,7 +247,7 @@ function render(page, title, body, description = me.introduction) {
  <div aria-hidden="true" class="pointer-tip"></div>
  </body></html>`.replace(/(href|src|poster)="(?!https?:|#|mailto:)/g, '$1="' + prefix)
   mkdirSync('dist/' + folder, { recursive: true })
-  writeFileSync('dist/' + folder + 'index.html', html)
+  writeFileSync('dist/' + folder + 'index.html', html.replace(/<img ([^>]*?)src="([^"]+)\.jpg"/g, '<img $1src="$2.jpg" srcset="$2.480.webp 480w, $2.960.webp 960w, $2.jpg 1600w" sizes="(max-width: 600px) 94vw, 70vw"'))
 }
 export function build() {
   render('home', me.name + ' | ' + me.title, home)
