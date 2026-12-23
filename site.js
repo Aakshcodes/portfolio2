@@ -217,3 +217,34 @@
 
   animateCoast(reduce)
 })()
+if(document.querySelector('.case-cover')){
+ const shots=[...document.querySelectorAll('main :is(.case-cover,.decision,.screens) img')]
+ const dialog=document.createElement('dialog')
+ dialog.className='viewer'
+ dialog.setAttribute('aria-label','Project gallery')
+ dialog.innerHTML='<img alt=""><div><button>Previous</button><span aria-live="polite"></span><button>Next</button><button>Close</button></div>'
+ document.body.append(dialog)
+ let index=0
+ function show(i){
+   index=(i+shots.length)%shots.length
+   dialog.firstChild.src=shots[index].src
+   dialog.firstChild.alt=shots[index].alt
+   dialog.querySelector('span').textContent=(index+1)+' / '+shots.length+' · '+shots[index].alt
+ }
+ const [back,next,close]=dialog.querySelectorAll('button')
+ back.onclick=()=>show(index-1)
+ next.onclick=()=>show(index+1)
+ close.onclick=()=>dialog.close()
+ dialog.onkeydown=e=>{
+   if(e.key==='ArrowRight')next.click()
+   if(e.key==='ArrowLeft')back.click()
+ }
+ shots.forEach((img,i)=>{
+   img.tabIndex=0
+   img.role='button'
+   img.style.cursor='zoom-in'
+   img.setAttribute('aria-label','Enlarge '+img.alt)
+   img.onclick=()=>{show(i);dialog.showModal()}
+   img.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();img.click()}}
+ })
+}
