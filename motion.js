@@ -808,6 +808,5 @@
       card.addEventListener('pointerleave', () => hint())
     }
   }
-  opening().catch(() => $('.hero').classList.remove('ready'))
   gallery()
 })()

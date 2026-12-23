@@ -2031,3 +2031,6 @@ form:valid .primary,
     }
   }
 }
+.hero.loaded :is(.cloth,.prints){display:none}
+.bottle{position:absolute;left:18%;top:8%;width:50%;height:84%;touch-action:pan-y;cursor:grab}
+@media(max-width:740px){.bottle{left:4%;width:92%;height:62%}}

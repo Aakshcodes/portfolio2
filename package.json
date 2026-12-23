@@ -8,5 +8,11 @@
     "dev": "node server.mjs",
     "start": "node server.mjs"
   },
-  "engines": {"node": ">=18"}
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
 }
