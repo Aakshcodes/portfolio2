@@ -240,7 +240,7 @@ function render(page, title, body, description = me.introduction) {
  <link rel="icon" href="assets/favicon.svg">
  <link rel="preload" as="font" crossorigin href="assets/fonts/bricolage-400.woff2" type="font/woff2">
  <link rel="stylesheet" href="style.css">
- <script defer src="coast.js"></script><script defer src="site.js"></script>${page === 'home' ? '<script defer src="assets/vendor/gsap.min.js"></script><script defer src="bottle.js"></script><script defer src="motion.js"></script>' : ''}
+ <script defer src="coast.js"></script><script defer src="site.js"></script>${page === 'home' ? '<script defer src="assets/vendor/gsap.min.js"></script><script defer src="bottle.js"></script><script defer src="lenis.js"></script><script defer src="motion.js"></script>' : ''}
  </head>
  <body data-page="${page}" data-timezone="${me.zone}">
  ${header(page)}
@@ -257,6 +257,7 @@ export function build() {
   projects.forEach((p, i) => render('work/' + p.id, p.name + ' | ' + me.name, caseStudy(p, i), p.desc))
   for (const f of ['assets', 'coast.js', 'site.js', 'motion.js', 'style.css'])
     cpSync(f, 'dist/' + f, { recursive: true })
+  cpSync("node_modules/lenis/dist/lenis.min.js","dist/lenis.js")
   buildSync({entryPoints:["bottle.js"],bundle:true,minify:true,outfile:"dist/bottle.js"})
   console.log('Built ' + (3 + projects.length) + ' pages in dist')
 }

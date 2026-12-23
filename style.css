@@ -2035,3 +2035,4 @@ form:valid .primary,
 .bottle{position:absolute;left:18%;top:8%;width:50%;height:84%;touch-action:pan-y;cursor:grab}
 @media(max-width:740px){.bottle{left:4%;width:92%;height:62%}}
 .reel video{width:100%;aspect-ratio:16/9;margin-top:24px;object-fit:cover}
+html.lenis{scroll-behavior:auto;height:auto}

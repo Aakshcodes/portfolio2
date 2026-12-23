@@ -810,3 +810,18 @@
   }
   gallery()
 })()
+;(()=>{
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ let scroll
+ const tick=t=>scroll.raf(t*1000)
+ function sync(){
+   gsap.ticker.remove(tick)
+   scroll?.destroy()
+   if(reduced.matches)return
+   scroll=new Lenis({lerp:.13,anchors:true,prevent:el=>el.closest?.('#carousel,dialog')})
+   gsap.ticker.add(tick)
+   gsap.from('.hero h1,.clock',{y:18,opacity:0,duration:.75,stagger:.12})
+ }
+ reduced.addEventListener('change',sync)
+ sync()
+})()
