@@ -2036,3 +2036,4 @@ form:valid .primary,
 @media(max-width:740px){.bottle{left:4%;width:92%;height:62%}}
 .reel video{width:100%;aspect-ratio:16/9;margin-top:24px;object-fit:cover}
 html.lenis{scroll-behavior:auto;height:auto}
+.current-cover video{width:100%;height:100%;object-fit:cover;border-radius:inherit;pointer-events:none}

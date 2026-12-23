@@ -447,6 +447,22 @@
       ch,
       gap
     let moved = false
+    function stopPreview(){
+      cover.querySelector('video')?.pause()
+      cover.replaceChildren()
+    }
+    cover.addEventListener('pointerenter', e=>{
+      const src=images[wrap(index)].dataset.film
+      if(!src || reduced.matches || e.pointerType==='touch' || navigator.connection?.saveData)return
+      const film=document.createElement('video')
+      film.muted=film.loop=film.playsInline=true
+      film.src=src
+      cover.replaceChildren(film)
+      film.play().catch(()=>film.remove())
+    })
+    cover.addEventListener('pointerleave',stopPreview)
+    cover.addEventListener('pointerdown',stopPreview)
+    reduced.addEventListener('change',stopPreview)
     function fit() {
       const title = $('.current-title')
       title.style.fontSize = ''
@@ -535,6 +551,7 @@
       })
     }
     function go(next, automatic = false) {
+      stopPreview()
       const prev = index
       index = next
       const active = wrap(index),
@@ -706,7 +723,7 @@
       const d = drag
       drag = null
       if (moved) {
-        const impulse = e.timeStamp - d.at < 100 ? clamp((d.speed * 155) / (cw + gap), -0.85, 0.85) : 0
+        const impulse = e.timeStamp - d.at < 100 ? clamp((d.speed * 240) / (cw + gap), -1.8, 1.8) : 0
         let target = snap(model.position + impulse)
         if (target === index && Math.abs(e.clientX - d.x) > cw * 0.16)
           target = index + Math.sign(d.x - e.clientX)

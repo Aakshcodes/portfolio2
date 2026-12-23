@@ -117,7 +117,7 @@ function gallery() {
  <div id="carousel" role="region" aria-roledescription="carousel" aria-label="Featured work">
   <div class="stage">
    <h3><a class="current-title" href="${pathFor(work[0])}">${work[0].name}</a></h3>
-   <div class="ribbon" aria-hidden="true">${work.map((p, i) => `<img src="${asset(p)}" alt="" draggable="false" data-name="${p.name}" data-href="${pathFor(p)}" data-type="${p.type}" data-year="${p.year}" data-desc="${p.desc}" data-role="${p.role}" style="--offset:${i > 2 ? i - 5 : i}">`).join('')}</div>
+   <div class="ribbon" aria-hidden="true">${work.map((p, i) => `<img src="${asset(p)}" alt="" draggable="false" data-film="${p.video ? 'assets/projects/'+p.id+'/video.mp4' : ''}" data-name="${p.name}" data-href="${pathFor(p)}" data-type="${p.type}" data-year="${p.year}" data-desc="${p.desc}" data-role="${p.role}" style="--offset:${i > 2 ? i - 5 : i}">`).join('')}</div>
    <canvas class="arc" aria-hidden="true"></canvas>
    <a class="current-cover" tabindex="-1" aria-label="View ${work[0].name}" href="${pathFor(work[0])}"></a>
    <button aria-label="Previous slide" tabindex="-1" class="side left" data-step="-1"></button><button aria-label="Next slide" tabindex="-1" class="side right" data-step="1"></button>
