@@ -2063,3 +2063,32 @@ html.lenis{scroll-behavior:auto;height:auto}
  .resume article{break-inside:avoid}
 }
 :focus-visible{outline:3px solid #0041cc;outline-offset:3px}.bottle:focus-visible{outline-offset:-4px}
+
+/* Keep the portrait film at its native aspect ratio between two stills. */
+.current-cover video.portrait {
+  display: block;
+  width: 33.34%;
+  margin: auto;
+  object-fit: contain;
+  background: #0a1f3d;
+  border-radius: 0;
+}
+.portrait-cut {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter);
+  max-width: 135svh;
+  margin: auto;
+}
+.portrait-cut video, .portrait-cut img {
+  aspect-ratio: 9 / 16;
+}
+@media (max-width: 740px) {
+  .portrait-cut {grid-template-columns: 1fr 1fr}
+  .portrait-cut video {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    max-width: 44svh;
+    justify-self: center;
+  }
+}

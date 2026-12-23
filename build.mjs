@@ -1,8 +1,8 @@
 import {buildSync} from "esbuild"
 import { mkdirSync, writeFileSync, cpSync } from 'node:fs'
 import { profile as me, projects, services, questions } from './content.mjs'
-const work = projects.slice(0, 5),
-  lab = projects.slice(5)
+const work = projects.filter(p => !p.lab),
+  lab = projects.filter(p => p.lab)
 const git = 'https://github.com/' + me.github
 const icons = {
   arrow: '<path d="M4 12h16m-7-7 7 7-7 7"/>',
@@ -118,7 +118,7 @@ function gallery() {
  <div id="carousel" role="region" aria-roledescription="carousel" aria-label="Featured work">
   <div class="stage">
    <h3><a class="current-title" href="${pathFor(work[0])}">${work[0].name}</a></h3>
-   <div class="ribbon" aria-hidden="true">${work.map((p, i) => `<img src="${asset(p)}" alt="" draggable="false" data-film="${p.video ? 'assets/projects/'+p.id+'/video.mp4' : ''}" data-name="${p.name}" data-href="${pathFor(p)}" data-type="${p.type}" data-year="${p.year}" data-desc="${p.desc}" data-role="${p.role}" style="--offset:${i > 2 ? i - 5 : i}">`).join('')}</div>
+   <div class="ribbon" aria-hidden="true">${work.map((p, i) => `<img src="${asset(p)}" alt="" draggable="false" data-orientation="${p.portrait ? 'portrait' : 'landscape'}" data-film="${p.video ? 'assets/projects/'+p.id+'/video.mp4' : ''}" data-name="${p.name}" data-href="${pathFor(p)}" data-type="${p.type}" data-year="${p.year}" data-desc="${p.desc}" data-role="${p.role}" style="--offset:${i > work.length / 2 ? i - work.length : i}">`).join('')}</div>
    <canvas class="arc" aria-hidden="true"></canvas>
    <a class="current-cover" tabindex="-1" aria-label="View ${work[0].name}" href="${pathFor(work[0])}"></a>
    <button aria-label="Previous slide" tabindex="-1" class="side left" data-step="-1"></button><button aria-label="Next slide" tabindex="-1" class="side right" data-step="1"></button>
@@ -156,7 +156,7 @@ function serviceRows() {
 function card(p, label = '') {
   return `<a class="lab-card" href="${pathFor(p)}"><div>${image(p, 1, p.alt, label ? 'lazy' : 'eager')}</div><small class="mono">${label ? label + ' · ' : ''}${p.type}</small><h3>${p.name}</h3><p>${p.desc}</p></a>`
 }
-const skills = [...new Set(work.flatMap(p=>p.tools.split(', ')))].join(' · ')
+const skills = [...new Set(work.flatMap(p=>p.tools?.split(', ') ?? []))].join(' · ')
 const resume = `<section class="wrap resume">
 <h1 class="big">${me.name}</h1><p>${me.title} · ${me.location}</p>
 <a href="mailto:${me.email}">${me.email}</a> · <a href="${git}">GitHub</a>
@@ -192,7 +192,7 @@ function caseStudy(p, i) {
   const meta = [
     ['Year', p.year],
     ['Role', p.role],
-    ['Tools', p.tools],
+    p.portrait ? ['Frame', '1080 × 1920'] : ['Tools', p.tools],
     ['Format', p.type],
   ]
   const answers = [
@@ -202,18 +202,21 @@ function caseStudy(p, i) {
         ? 'The video player above includes sound, playback controls and fullscreen viewing.'
         : 'Use the Visit live site link above to open the project in a separate tab.',
     ],
-    ['Which tools did you use?', p.tools + '. ' + p.contribution],
-    [
-      'Can I see the source?',
-      `Yes. Open <a href="${source(p)}" ${ext}>the project on GitHub</a> to explore the files.`,
-    ],
+    p.portrait
+      ? ['Where can I see the fragrance website?', 'Explore the <a href="work/vaity/index.html">VAITY / DAME website case study</a> or watch the <a href="work/campaign/index.html">widescreen film</a>.']
+      : ['Which tools did you use?', p.tools + '. ' + p.contribution],
   ]
+  if (p.repo) answers.push([
+    'Can I see the source?',
+    `Yes. Open <a href="${source(p)}" ${ext}>the project on GitHub</a> to explore the files.`,
+  ])
   return `<article class="case wrap">
- <div class="case-top mono"><a class="text-link" href="index.html#${i < 5 ? 'work' : 'lab'}">${arrow} All work</a><span>${p.type} / ${p.year}</span></div>
+ <div class="case-top mono"><a class="text-link" href="index.html#${p.lab ? 'lab' : 'work'}">${arrow} All work</a><span>${p.type} / ${p.year}</span></div>
  <h1 class="display">${p.name}</h1>
  <div class="case-cover">${image(p, 1, p.alt, 'eager')}</div>
  <div class="case-intro"><div><p>${p.desc}</p><div class="actions"><a class="primary" href="${visit}" ${p.video ? '' : ext}>${p.video ? 'Watch film' : 'Visit live site'} ${p.video ? svg('play') : diag}</a>
- <a class="text-link mono" href="${source(p)}" ${ext}>GitHub ${diag}</a></div></div>
+ ${p.repo ? `<a class="text-link mono" href="${source(p)}" ${ext}>GitHub ${diag}</a>` : ''}
+ ${['vaity','campaign'].includes(p.id) ? `<a class="text-link mono" href="work/dame-vertical/index.html#film">9:16 film ${svg('play')}</a>` : ''}</div></div>
  <dl class="mono">${meta.map(([key, value]) => `<div><dt>${key}</dt><dd>${value}</dd></div>`).join('')}</dl></div>
  <section class="overview">${title('Overview', 'The brief')}<p>${p.brief}</p><div><small class="mono">My role</small><p>${p.contribution}</p></div></section>
  ${
@@ -223,7 +226,14 @@ function caseStudy(p, i) {
      : ''
  }
  ${
-   p.video || p.phone || !p.decisions
+   p.portrait
+     ? `<section class="screens" id="film">${title('9:16 · 30 fps', 'Watch the film')}
+ <div class="portrait-cut">
+ ${image(p, 2, 'Close-up of the white VAITY wordmark on blue glass')}
+ <video src="assets/projects/${p.id}/video.mp4" poster="${asset(p, 'poster')}" aria-label="${p.name} full film" preload="none" playsinline controls></video>
+ ${image(p, 3, 'Silver cap lifting above the atomizer')}
+ </div></section>`
+     : p.video || p.phone || !p.decisions
      ? `<section class="screens" id="film">${title('In detail', 'Screens & motion')}
  ${p.video ? `<video src="assets/projects/${p.id}/video.mp4" poster="${asset(p, 1)}" aria-label="${p.name} full film" preload="none" playsinline controls></video>` : ''}
  ${!p.decisions && !p.phone ? `<div class="extra">${image(p, 2, p.name + ' detail')}${image(p, 3, p.name + ' alternate view')}</div>` : ''}

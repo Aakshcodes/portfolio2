@@ -249,6 +249,7 @@
       if(!src || reduced.matches || e.pointerType==='touch' || navigator.connection?.saveData)return
       const film=document.createElement('video')
       film.muted=film.loop=film.playsInline=true
+      film.classList.toggle("portrait",images[wrap(index)].dataset.orientation==="portrait")
       film.src=src
       cover.replaceChildren(film)
       film.play().catch(()=>film.remove())
