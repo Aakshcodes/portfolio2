@@ -181,20 +181,22 @@
         fields.get('message').trim()
       return { subject: service + ' — ' + name, message: message.trim() }
     }
-    form.addEventListener('submit', (event) => {
+    form.addEventListener('submit', async event=>{
       event.preventDefault()
-      const data = draft()
-      location.href =
-        'mailto:' +
-        form.dataset.email +
-        '?subject=' +
-        encodeURIComponent(data.subject) +
-        '&body=' +
-        encodeURIComponent(data.message)
-      result.textContent =
-        'Send the draft in your email app. If it didn’t open, copy your message and email ' +
-        form.dataset.email +
-        '.'
+      const button=form.querySelector('[type=submit]')
+      if(button.disabled)return
+      button.disabled=true
+      result.textContent='Sending…'
+      try{
+        const response=await fetch('/api/contact',{
+          method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({email:form.elements.email.value,message:draft().message})
+        })
+        if(!response.ok || !(await response.json()).ok)throw Error()
+        result.textContent='Thanks! Your message was accepted for delivery.'
+      }catch{
+        result.textContent='Delivery unavailable. Copy your message and email '+form.dataset.email+'.'
+      }finally{button.disabled=false}
     })
     $('.copy').addEventListener('click', async () => {
       if (!form.reportValidity()) return

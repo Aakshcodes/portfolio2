@@ -21,7 +21,7 @@ Visit http://localhost:3000. Restart the server after editing. Run `npm run buil
 - `build.mjs` renders the pages and `style.css` controls layout and typography.
 - `motion.js` runs the opening stack and work gallery. `coast.js` draws the seaside scene. `site.js` handles navigation, clocks, animation and contact details.
 
-The contact form opens the visitor’s email app or copies a draft. There is no form database or analytics script. The project media comes from [@Aakshcodes](https://github.com/Aakshcodes) and the live builds linked on the project pages. Font licenses for Bricolage Grotesque and IBM Plex Mono are in `assets/fonts/`.
+The form uses a Vercel function. Configure RESEND_API_KEY and RESEND_FROM (verified sender) before deployment. Test with vercel dev. There is no form database or analytics script. The project media comes from [@Aakshcodes](https://github.com/Aakshcodes) and the live builds linked on the project pages. Font licenses for Bricolage Grotesque and IBM Plex Mono are in `assets/fonts/`.
 
 ## Motion controls
 

@@ -177,12 +177,12 @@ const contact = `<section class="contact wrap">
  <form data-email="${me.email}">
  <div class="sentence">Hi, I’m <input type="text" autocomplete="name" name="sender" placeholder="your name" aria-label="Your name" required pattern=".*\\S.*" maxlength="90">. I’d like to talk about ${select('type', 'Type of inquiry', ['a project', 'a full-time role', 'a contract role', 'a freelance project', 'a collaboration', 'something else'])} involving ${select('service', 'Service', ['a new website', 'motion editing', 'interactive 3D', 'a redesign', 'a product film', 'something I’ll explain'])}. You can reach me at <input type="email" autocomplete="email" name="email" placeholder="your email" aria-label="Your email" required maxlength="180">.</div>
  <label class="mono" for="details">Project details <span>Optional</span></label><textarea name="message" id="details" placeholder="A brief, a deadline, a budget or a link." rows="2" maxlength="1200"></textarea>
- <div class="send-row"><button type="submit" class="primary">Send it ${svg('plane')}</button><span>Opens your email app.</span><button type="button" class="copy">Copy message</button></div>
+ <div class="send-row"><button type="submit" class="primary">Send it ${svg('plane')}</button><span>Sent via Resend.</span><button type="button" class="copy">Copy message</button></div>
  <div class="result" role="status"></div></form>
  <div class="direct"><span class="mono">Or write directly</span><a href="mailto:${me.email}">${me.email}</a><p>Based in ${me.location}, ${me.timezone} (UTC+5:30). Open to full-time, contract and freelance roles.</p></div>
  </section>`
 const privacy = `<section class="privacy wrap"><h1 class="display">Privacy.</h1><div><h2>Browsing</h2><p>This portfolio uses no advertising cookies or analytics. Fonts, project images and videos are served with the site. Your browser may cache these files. The hosting provider may keep standard request logs.</p>
- <h2>Contact</h2><p>The form prepares a draft in your email app. Your details stay in the browser until you choose to send that email. The copy button puts the message on your clipboard.</p>
+ <h2>Contact</h2><p>Submitting sends your name, email and message through Resend to my inbox. The copy button puts the message on your clipboard.</p>
  <h2>External links</h2><p>GitHub and the linked project sites have their own privacy policies. You can reach me at <a href="mailto:${me.email}">${me.email}</a> with questions.</p></div></section>`
 
 function caseStudy(p, i) {
