@@ -257,13 +257,14 @@
       const phone = matchMedia('(max-width:740px), (max-width:1199px) and (max-aspect-ratio:7/8)').matches
       const scale = Math.min(w, h * (phone ? 0.69 : 1.98))
       for (const s of state) {
-        const id = s.id
-        s.cx = w * (phone ? [0.4, 0.5, 0.6] : [0.336, 0.414, 0.5])[id]
-        const cy = [0.28, 0.41, 0.625][id]
-        s.cy = phone ? h * [0.28, 0.39, 0.52][id] : h * 0.46 + Math.min(h, w * 0.63) * (cy - 0.46)
-        s.w = scale * (phone ? [0.47, 0.554, 0.64] : [0.216, 0.247, 0.3])[id]
+        // Keep physics, fallback links and keyboard focus on the same layout.
+        const css = getComputedStyle(s.link)
+        const fraction = name => parseFloat(css.getPropertyValue(name)) / 100
+        s.cx = w * fraction('--x')
+        s.cy = h * fraction('--y')
+        s.w = scale * fraction('--w')
         s.h = s.w * (phone ? 0.606 : 0.65)
-        s.a = [0.018, -0.16, 0.06][id]
+        s.a = parseFloat(css.getPropertyValue('--r')) * Math.PI / 180
         s.x = s.y = s.dx = s.dy = s.vx = s.vy = s.fold = 0
       }
       start()
@@ -282,12 +283,12 @@
       const px =
         s.cx +
         s.x +
-        drift.x * (s.id + 1) +
+        drift.x * (1 + s.id * 0.5) +
         scale * s.w * (xx * Math.cos(theta) - (yy * Math.sin(theta)) / aspect)
       const py =
         s.cy +
         s.y +
-        drift.y * (s.id + 1) +
+        drift.y * (1 + s.id * 0.5) +
         s.enter +
         scale * s.h * (yy * Math.cos(theta) + xx * Math.sin(theta) * aspect)
       const shade =

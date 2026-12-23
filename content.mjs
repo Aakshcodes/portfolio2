@@ -8,11 +8,11 @@ export const profile = {
   zone: 'Asia/Kolkata',
   timezone: 'IST',
   availability: 'Open to work',
-  work: 'Eight projects across creative development and motion editing, from a restaurant menu in 3D to a perfume film in portrait.',
+  work: 'Seven projects across creative development and motion editing, from a restaurant menu in 3D to a perfume film in portrait.',
   lab: 'An evolving 3D landscape, a mobile interface and a short product film.',
   introduction: 'I’m Aakash Dutta, a creative developer and motion editor based in India.',
   bio: [
-    'I build interactive websites and edit motion pieces. For VAITY / DAME, I put a glass bottle in the browser. For Malang, I cut photographs and type to the rhythm of a song.',
+    'I build interactive websites and edit motion pieces. For VAITY / DAME, I put a glass bottle in the browser. For PrismFlow, I turned a software dashboard into a short launch film.',
     'I’m open to full-time roles, contract work and freelance projects with teams around the world.',
   ],
 }
@@ -27,7 +27,7 @@ export const services = [
   },
   {
     title: 'Motion editing',
-    cover: 'malang',
+    cover: 'prismflow',
     details:
       'I cut music, type and footage into short films, from a first timing pass to the final sound mix and export.',
     tags: ['Kinetic typography', 'Product films', 'Video editing'],
@@ -207,42 +207,6 @@ export const projects = [
     ],
     outcome:
       'A playable alpine time trial with keyboard and touch controls, weather effects and multiple driving views.',
-  },
-  {
-    id: 'malang',
-    name: 'Malang',
-    type: 'Kinetic typography',
-    year: 2026,
-    desc: 'A 27-second lyric edit that cuts between bold type, hanging photographs and strips of film.',
-    repo: 'motion-graphics-and-typography',
-    folder: 'malang-typography-video',
-    video: true,
-    role: 'Motion editing',
-    tools: 'Remotion, React',
-    alt: 'Cutout lyric typography and black-and-white photographs against orange',
-    brief:
-      'The words need to land with the vocal, then stay on screen long enough to read. This edit uses the rhythm of the song to decide when a line enters, breaks apart and leaves.',
-    contribution:
-      'I timed the lyrics, arranged the stills and built the transitions between each visual treatment.',
-    decisions: [
-      [
-        'Hang the photographs',
-        'Where does the pace slow down?',
-        'A photograph swings into the center on a thread. Smaller words settle around it, leaving room for the image to hold through a longer note.',
-      ],
-      [
-        'A moving strip of film',
-        'How does the edit build again?',
-        'The film strip crosses the frame on a diagonal. The line stays near the center as the images behind it move toward the final title.',
-      ],
-      [
-        'Let the title hold',
-        'Where does the motion stop?',
-        'The word Malang fills the final frame. The images come back as small prints around the title, linking the last shot to the opening sequence.',
-      ],
-    ],
-    outcome:
-      'A 27-second, 1080p typography study. The full edit is available below with playback and sound controls.',
   },
   {
     id: 'prismflow',

@@ -87,7 +87,7 @@ function grid() {
 function hero() {
   return `<section class="hero" aria-label="Introduction">${grid()}
   <h1>${me.title.replace(' & ', '<br>&amp; ')}.</h1>
-  <div class="prints">${['malang', 'altavia', 'vaity']
+  <div class="prints">${['arcos', 'converza', 'royal', 'altavia', 'vaity']
     .map(id => work.find(p => p.id === id))
     .map(
       (p) =>
@@ -162,7 +162,7 @@ const resume = `<section class="wrap resume">
 <h2>Skills</h2><p>${skills}</p><h2>Selected projects</h2>
 ${work.map(p=>`<article><h3><a href="${pathFor(p)}">${p.name} ↗</a> · ${p.year}</h3><p>${p.contribution}</p></article>`).join('')}
 <button class="primary" id="print">Print or save PDF</button></section>`
-const home = `${hero()}<section class="wrap reel"><h2 class="big">Showreel</h2><p class="mono">00:20 / Campaign · Malang · Prismflow</p><video controls playsinline muted preload="none" poster="assets/projects/malang/1.jpg" aria-label="Silent motion montage of Campaign, Malang and Prismflow" src="assets/reel.mp4"></video></section>${gallery()}${serviceRows()}
+const home = `${hero()}<section class="wrap reel"><h2 class="big">Showreel</h2><p class="mono">00:20 / Dame in Motion · PrismFlow</p><video controls playsinline muted preload="none" poster="assets/projects/prismflow/1.jpg" aria-label="Silent motion montage of Dame in Motion and PrismFlow" src="assets/reel.mp4"></video></section>${gallery()}${serviceRows()}
  <section id="lab" class="wrap">${sectionTitle('Lab', me.lab)}<div class="labs">${lab.map((p) => card(p)).join('')}</div></section>
  <section id="about" class="wrap"><h2 class="big">About</h2>
  <div><p class="lead">${me.introduction}</p><h3>Skills</h3><p>${skills}</p><a class="text-link" href="resume/index.html">View résumé ↗</a>${me.bio.map((p) => `<p>${p}</p>`).join('')}</div></section>

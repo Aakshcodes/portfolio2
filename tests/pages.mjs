@@ -2,7 +2,7 @@ import {readdirSync,readFileSync,existsSync} from 'node:fs'
 import {join,dirname} from 'node:path'
 import assert from 'node:assert/strict'
 const pages=readdirSync('dist',{recursive:true}).filter(f=>f.endsWith('.html'))
-assert.equal(pages.length,15)
+assert.equal(pages.length,14)
 for(const page of pages){
  const html=readFileSync(join('dist',page),'utf8')
  assert.equal(html.match(/<h1\b/g)?.length,1,page)
@@ -14,7 +14,7 @@ for(const page of pages){
 }
 
 const home = readFileSync('dist/index.html', 'utf8')
-assert.equal(home.match(/class="project-row"/g)?.length, 8)
+assert.equal(home.match(/class="project-row"/g)?.length, 7)
 for (const [slug, destination] of [
   ['arcos', 'https://arcos-studio.vercel.app/'],
   ['royal', 'https://the-royal-cafe.pages.dev/'],
@@ -29,7 +29,11 @@ for (const [slug, destination] of [
 
 const intro = home.match(/<section class="hero"[\s\S]*?<\/section>/)[0]
 assert.deepEqual([...intro.matchAll(/href="work\/([^/]+)\/index.html"/g)].map(m => m[1]),
-  ['malang', 'altavia', 'vaity'])
+  ['arcos', 'converza', 'royal', 'altavia', 'vaity'])
 assert(intro.includes('class="cloth"'))
 assert(!home.includes('bottle.js'))
 assert(readFileSync('dist/work/vaity/index.html', 'utf8').includes('class="model-viewer"'))
+
+assert(!home.toLowerCase().includes('malang'))
+assert(!existsSync('dist/work/malang'))
+assert(!existsSync('dist/assets/projects/malang'))

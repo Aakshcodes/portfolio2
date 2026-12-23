@@ -445,24 +445,11 @@ body[data-page='contact'] .bar nav a:last-child {
   width: var(--w);
   pointer-events: auto;
 }
-.prints a:nth-child(1) {
-  --x: 33.6%;
-  --y: 28%;
-  --w: 25.5%;
-  --r: 2deg;
-}
-.prints a:nth-child(2) {
-  --x: 41.4%;
-  --y: 41%;
-  --w: 30%;
-  --r: -7deg;
-}
-.prints a:nth-child(3) {
-  --x: 50%;
-  --y: 62.5%;
-  --w: 33.35%;
-  --r: 2deg;
-}
+.prints a:nth-child(1) { --x: 22%; --y: 23%; --w: 21%; --r: -6deg; }
+.prints a:nth-child(2) { --x: 42%; --y: 29%; --w: 23%; --r: 6deg; }
+.prints a:nth-child(3) { --x: 24%; --y: 48%; --w: 24%; --r: -3deg; }
+.prints a:nth-child(4) { --x: 41%; --y: 50%; --w: 26%; --r: -8deg; }
+.prints a:nth-child(5) { --x: 51%; --y: 70%; --w: 29%; --r: 4deg; }
 .prints a img {
   width: 100%;
 }
@@ -1762,21 +1749,11 @@ form:valid .primary,
     right: 20px;
     font-size: 13px;
   }
-  .prints a:nth-child(1) {
-    --x: 40%;
-    --y: 28%;
-    --w: 52%;
-  }
-  .prints a:nth-child(2) {
-    --x: 50%;
-    --y: 39%;
-    --w: 61%;
-  }
-  .prints a:nth-child(3) {
-    --x: 60%;
-    --y: 52%;
-    --w: 68%;
-  }
+  .prints a:nth-child(1) { --x: 32%; --y: 15%; --w: 45%; }
+  .prints a:nth-child(2) { --x: 65%; --y: 24%; --w: 46%; }
+  .prints a:nth-child(3) { --x: 31%; --y: 35%; --w: 49%; }
+  .prints a:nth-child(4) { --x: 65%; --y: 43%; --w: 51%; }
+  .prints a:nth-child(5) { --x: 51%; --y: 58%; --w: 58%; }
 }
 @container (max-width:740px) {
   .stage {

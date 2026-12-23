@@ -1,6 +1,6 @@
 # Aakash Dutta · Creative Developer & Motion Editor
 
-The site includes eight featured projects, three Lab entries, an email contact form and a privacy page. The design is inspired by [Divyansh Verma’s portfolio](https://www.madebydivyansh.com/) and its [Framer Gallery entry](https://www.framer.com/community/gallery/madebydivyansh/).
+The site includes seven featured projects, three Lab entries, an email contact form and a privacy page. The design is inspired by [Divyansh Verma’s portfolio](https://www.madebydivyansh.com/) and its [Framer Gallery entry](https://www.framer.com/community/gallery/madebydivyansh/).
 
 [View the live portfolio](https://aakash-dutta-portfolio.vercel.app/)
 
