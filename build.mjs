@@ -155,7 +155,7 @@ function serviceRows() {
 function card(p, label = '') {
   return `<a class="lab-card" href="${pathFor(p)}"><div>${image(p, 1, p.alt, label ? 'lazy' : 'eager')}</div><small class="mono">${label ? label + ' · ' : ''}${p.type}</small><h3>${p.name}</h3><p>${p.desc}</p></a>`
 }
-const home = `${hero()}${gallery()}${serviceRows()}
+const home = `${hero()}<section class="wrap reel"><h2 class="big">Showreel</h2><p class="mono">00:20 / Campaign · Malang · Prismflow</p><video controls playsinline muted preload="none" poster="assets/projects/malang/1.jpg" aria-label="Silent motion montage of Campaign, Malang and Prismflow" src="assets/reel.mp4"></video></section>${gallery()}${serviceRows()}
  <section id="lab" class="wrap">${sectionTitle('Lab', me.lab)}<div class="labs">${lab.map((p) => card(p)).join('')}</div></section>
  <section id="about" class="wrap"><h2 class="big">About</h2>
  <div><p class="lead">${me.introduction}</p>${me.bio.map((p) => `<p>${p}</p>`).join('')}</div></section>
