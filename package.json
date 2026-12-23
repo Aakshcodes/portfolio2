@@ -6,7 +6,8 @@
   "scripts": {
     "build": "node build.mjs",
     "dev": "node server.mjs",
-    "start": "node server.mjs"
+    "start": "node server.mjs",
+    "test": "npm run build && node tests/pages.mjs && node tests/contact.mjs"
   },
   "engines": {
     "node": ">=18"

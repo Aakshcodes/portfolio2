@@ -4,7 +4,8 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
 const hero=document.querySelector('.hero')
 async function start(){
  const renderer=new T.WebGLRenderer({alpha:true,antialias:true})
- const {scene:model}=await new GLTFLoader().loadAsync('assets/dame.glb')
+ const {scene:asset}=await new GLTFLoader().loadAsync('assets/dame.glb')
+ const model=asset.getObjectByName("Bottle_Root")
  const scene=new T.Scene(), camera=new T.PerspectiveCamera(32,1,.01,100)
  scene.environment=new T.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0,.1,100,{size:64}).texture
  const box=new T.Box3().setFromObject(model), pivot=new T.Group()
