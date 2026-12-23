@@ -1,0 +1,8 @@
+{
+  "name":"portfolio-vercel-entry",
+  "private":true,
+  "type":"module",
+  "scripts":{
+    "build":"npm ci --prefix .. --no-audit --no-fund && npm run build --prefix .. && cp -R ../dist ."
+  }
+}
