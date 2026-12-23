@@ -248,3 +248,4 @@ if(document.querySelector('.case-cover')){
    img.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();img.click()}}
  })
 }
+document.querySelector('#print')?.addEventListener('click',()=>window.print())
