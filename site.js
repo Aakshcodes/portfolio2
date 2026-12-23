@@ -251,3 +251,21 @@ if(document.querySelector('.case-cover')){
  })
 }
 document.querySelector('#print')?.addEventListener('click',()=>window.print())
+
+const modelViewer = document.querySelector('.model-viewer')
+if (modelViewer) {
+  function unavailable() {
+    modelViewer.querySelector('.bottle')?.remove()
+    modelViewer.querySelector('[role=status]').textContent =
+      'The 3D view is unavailable. You can still browse the project images below.'
+  }
+  modelViewer.addEventListener('modelerror', unavailable)
+  modelViewer.addEventListener('toggle', function loadViewer() {
+    if (!modelViewer.open) return
+    modelViewer.removeEventListener('toggle', loadViewer)
+    const script = document.createElement('script')
+    script.src = modelViewer.dataset.script
+    script.onerror = unavailable
+    document.head.append(script)
+  })
+}

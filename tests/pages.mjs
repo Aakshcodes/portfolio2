@@ -26,3 +26,10 @@ for (const [slug, destination] of [
   assert(!html.includes('undefined'))
   assert(html.includes('href="../../index.html#work"'))
 }
+
+const intro = home.match(/<section class="hero"[\s\S]*?<\/section>/)[0]
+assert.deepEqual([...intro.matchAll(/href="work\/([^/]+)\/index.html"/g)].map(m => m[1]),
+  ['malang', 'altavia', 'vaity'])
+assert(intro.includes('class="cloth"'))
+assert(!home.includes('bottle.js'))
+assert(readFileSync('dist/work/vaity/index.html', 'utf8').includes('class="model-viewer"'))

@@ -219,6 +219,213 @@
     return { begin, sheet, fast: !!gl }
   }
 
+  async function opening() {
+    const box = $('.hero'),
+      canvas = $('.cloth'),
+      prints = all('.prints a')
+    const images = prints.map((link) => link.querySelector('img'))
+    await Promise.all(images.map((img) => img.decode()))
+    const surface = renderer(canvas, images)
+    const state = prints.map((link, id) => ({
+      link,
+      id,
+      dx: 0,
+      dy: 0,
+      x: 0,
+      y: 0,
+      vx: 0,
+      vy: 0,
+      fold: 0,
+      over: 0,
+    }))
+    let layers = [...state],
+      w = 0,
+      h = 0,
+      drag = null,
+      hover = null,
+      playing = false,
+      raf = 0,
+      last = 0
+    const started = performance.now()
+    const drift = { x: 0, y: 0 }
+    const driftX = gsap.quickTo(drift, 'x', { duration: 0.72, ease: 'power3.out', onUpdate: start })
+    const driftY = gsap.quickTo(drift, 'y', { duration: 0.72, ease: 'power3.out', onUpdate: start })
+    const dots = $('.dot-field')
+    function resize() {
+      w = box.clientWidth
+      h = box.clientHeight
+      const phone = matchMedia('(max-width:740px), (max-width:1199px) and (max-aspect-ratio:7/8)').matches
+      const scale = Math.min(w, h * (phone ? 0.69 : 1.98))
+      for (const s of state) {
+        const id = s.id
+        s.cx = w * (phone ? [0.4, 0.5, 0.6] : [0.336, 0.414, 0.5])[id]
+        const cy = [0.28, 0.41, 0.625][id]
+        s.cy = phone ? h * [0.28, 0.39, 0.52][id] : h * 0.46 + Math.min(h, w * 0.63) * (cy - 0.46)
+        s.w = scale * (phone ? [0.47, 0.554, 0.64] : [0.216, 0.247, 0.3])[id]
+        s.h = s.w * (phone ? 0.606 : 0.65)
+        s.a = [0.018, -0.16, 0.06][id]
+        s.x = s.y = s.dx = s.dy = s.vx = s.vy = s.fold = 0
+      }
+      start()
+    }
+    function coords(s, u, v) {
+      const x = u - 0.5,
+        y = v - 0.5
+      const theta = s.a + s.fold * 0.12,
+        aspect = s.w / s.h
+      const flutter = Math.sin(s.phase + v * 4 + u * 1.5)
+      const bend = s.fold * Math.sin((1 - u) * 3.9 + v * 0.7)
+      const lag = Math.sin(v * Math.PI) * s.fold
+      const xx = x * (1 + 0.085 * x) + flutter * 0.012 + bend * 0.14 + lag * 0.035
+      const yy = y * (1 + 0.15 * x) + Math.sin(s.phase + u * 2.2) * 0.009 + Math.cos(u * 4) * s.fold * 0.055
+      const scale = 1 + s.over * 0.027
+      const px =
+        s.cx +
+        s.x +
+        drift.x * (s.id + 1) +
+        scale * s.w * (xx * Math.cos(theta) - (yy * Math.sin(theta)) / aspect)
+      const py =
+        s.cy +
+        s.y +
+        drift.y * (s.id + 1) +
+        s.enter +
+        scale * s.h * (yy * Math.cos(theta) + xx * Math.sin(theta) * aspect)
+      const shade =
+        1 +
+        0.018 * flutter +
+        0.01 * Math.sin(s.phase + u * 5) -
+        Math.abs(s.fold) * (0.08 + 0.13 * Math.sin(u * 6.28 + v * 2))
+      return [px, py, shade]
+    }
+    function paint(now) {
+      raf = 0
+      if (!playing || !w) return
+      const dt = clamp((now - last) / 16.667, 0.5, 3)
+      last = now
+      const still = reduced.matches
+      surface.begin(w, h)
+      let settling = false
+      for (const s of layers) {
+        const active = drag?.s === s && drag.moved
+        const phase = still ? 1 : now * 0.0013
+        s.phase = phase + 3.2 * s.id
+        const intro = still ? 1 : clamp((now - started - 60 * s.id) / 840, 0, 1)
+        s.enter = -s.h * 0.28 * Math.pow(1 - intro, 3)
+        const f = still ? 1 : 1 - Math.pow(active ? 0.64 : 0.81, dt)
+        if (!active) {
+          s.dx = clamp(s.dx + s.vx * dt, -s.cx + s.w * 0.35, w - s.cx - s.w * 0.35)
+          s.dy = clamp(s.dy + s.vy * dt, -s.cy + s.h * 0.35, h - s.cy - s.h * 0.35)
+          s.vx *= Math.pow(0.85, dt)
+          s.vy *= Math.pow(0.85, dt)
+        }
+        s.x = mix(s.x, s.dx, f)
+        s.y = mix(s.y, s.dy, f)
+        s.fold = mix(s.fold, still ? 0 : clamp(((s.dx - s.x) / s.w) * 3, -1, 1), f)
+        s.over = mix(s.over, hover === s && !still ? 1 : 0, f)
+        settling ||=
+          intro < 1 || Math.abs(s.dx - s.x) + Math.abs(s.dy - s.y) + Math.abs(s.vx) + Math.abs(s.vy) > 0.1
+        surface.sheet(s.id, (u, v) => coords(s, u, v))
+      }
+      box.classList.add('ready')
+      if (!still && (surface.fast || settling || drag)) start()
+    }
+    function start() {
+      if (!raf && playing) raf = requestAnimationFrame(paint)
+    }
+    function hit(x, y) {
+      return layers
+        .slice()
+        .reverse()
+        .find((s) => {
+          const corners = [
+            [0, 0],
+            [1, 0],
+            [1, 1],
+            [0, 1],
+          ].map(([u, v]) => coords(s, u, v))
+          return corners.every(([a, b], i) => {
+            const [c, d] = corners[(i + 1) % 4]
+            return (c - a) * (y - b) - (d - b) * (x - a) >= 0
+          })
+        })
+    }
+    const local = (e) => {
+      const r = box.getBoundingClientRect()
+      return [e.clientX - r.left, e.clientY - r.top]
+    }
+    box.addEventListener('pointerdown', (e) => {
+      if (!e.isPrimary || e.button !== 0) return
+      const [x, y] = local(e),
+        s = hit(x, y)
+      if (!s) return
+      drag = { s, x, y, ox: s.dx, oy: s.dy, moved: false, at: e.timeStamp }
+      box.setPointerCapture(e.pointerId)
+      s.vx = s.vy = 0
+      box.style.cursor = 'grabbing'
+      start()
+    })
+    box.addEventListener('pointermove', (e) => {
+      const [x, y] = local(e)
+      if (drag) {
+        const d = drag,
+          s = d.s
+        if (!d.moved && Math.hypot(x - d.x, y - d.y) > 5) {
+          d.moved = true
+          layers = layers.filter((a) => a !== s).concat(s)
+        }
+        if (d.moved) {
+          const nx = d.ox + x - d.x,
+            ny = d.oy + y - d.y
+          const delta = Math.max(12, e.timeStamp - d.at)
+          s.vx = clamp(((nx - s.dx) * 5) / delta, -6, 6)
+          s.vy = clamp(((ny - s.dy) * 5) / delta, -6, 6)
+          s.dx = nx
+          s.dy = ny
+          d.at = e.timeStamp
+        }
+        hover = s
+      } else {
+        if (!reduced.matches && e.pointerType !== 'touch') {
+          driftX((x / w - 0.5) * 11)
+          driftY((y / h - 0.5) * 9)
+        }
+        hover = hit(x, y)
+        box.style.cursor = hover ? 'grab' : ''
+      }
+      if (hover) hint(hover.link.dataset.title, e)
+      else hint()
+      box.classList.add('tracking')
+      dots.style.setProperty('--x', x + 'px')
+      dots.style.setProperty('--y', y + 'px')
+      start()
+    })
+    function release(e) {
+      if (!drag) return
+      const { s, moved, at } = drag
+      drag = null
+      if (e.timeStamp - at > 80 || reduced.matches) s.vx = s.vy = 0
+      box.style.cursor = hover ? 'grab' : ''
+      if (!moved && e.type === 'pointerup') location.href = s.link.href
+      start()
+    }
+    box.addEventListener('pointerup', release)
+    box.addEventListener('pointercancel', release)
+    box.addEventListener('pointerleave', () => {
+      hover = null
+      hint()
+      driftX(0)
+      driftY(0)
+      box.classList.remove('tracking')
+    })
+    new ResizeObserver(resize).observe(box)
+    new IntersectionObserver(([entry]) => {
+      playing = entry.isIntersecting
+      start()
+    }).observe(box)
+    reduced.addEventListener('change', start)
+    resize()
+  }
+
   function gallery() {
     const carousel = $('#carousel'),
       list = $('#list'),
@@ -619,6 +826,7 @@
       card.addEventListener('pointerleave', () => hint())
     }
   }
+  opening().catch(() => $('.hero').classList.remove('ready'))
   gallery()
 })()
 ;(()=>{

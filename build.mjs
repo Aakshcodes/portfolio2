@@ -87,15 +87,14 @@ function grid() {
 function hero() {
   return `<section class="hero" aria-label="Introduction">${grid()}
   <h1>${me.title.replace(' & ', '<br>&amp; ')}.</h1>
-  <div class="prints">${work
-    .slice(0, 3)
-    .reverse()
+  <div class="prints">${['malang', 'altavia', 'vaity']
+    .map(id => work.find(p => p.id === id))
     .map(
       (p) =>
         `<a href="${pathFor(p)}" aria-label="View ${p.name}" data-title="${p.name}">${image(p, 1, '', 'eager')}</a>`,
     )
     .join('')}</div>
-  <div class="dot-field"></div>
+  <div class="dot-field"></div><canvas class="cloth" aria-hidden="true"></canvas>
   <div class="clock">${me.location}. <time data-clock></time></div>
  </section>`
 }
@@ -218,6 +217,10 @@ function caseStudy(p, i) {
  ${p.repo ? `<a class="text-link mono" href="${source(p)}" ${ext}>GitHub ${diag}</a>` : ''}
  ${['vaity','campaign'].includes(p.id) ? `<a class="text-link mono" href="work/dame-vertical/index.html#film">9:16 film ${svg('play')}</a>` : ''}</div></div>
  <dl class="mono">${meta.map(([key, value]) => `<div><dt>${key}</dt><dd>${value}</dd></div>`).join('')}</dl></div>
+ ${p.id === 'vaity' ? `<details class="model-viewer" data-script="../../bottle.js" data-model="../../assets/dame.glb">
+ <summary>Explore the bottle in 3D</summary>
+ <p role="status">Drag the bottle or use the left and right arrow keys to rotate it.</p>
+ </details>` : ''}
  <section class="overview">${title('Overview', 'The brief')}<p>${p.brief}</p><div><small class="mono">My role</small><p>${p.contribution}</p></div></section>
  ${
    p.decisions
@@ -252,6 +255,7 @@ function render(page, title, body, description = me.introduction) {
   const html = `<!doctype html>
 <html lang="en"><head>
  <meta charset="UTF-8">
+ <style>@view-transition { navigation: auto }</style>
  <meta name="viewport" content="width=device-width, initial-scale=1">
  <title>${title}</title><meta name="description" content="${description}">
  <meta name="theme-color" content="#ffffff">
@@ -262,7 +266,7 @@ function render(page, title, body, description = me.introduction) {
  <link rel="icon" href="assets/favicon.svg">
  <link rel="preload" as="font" crossorigin href="assets/fonts/bricolage-400.woff2" type="font/woff2">
  <link rel="stylesheet" href="style.css">
- <script defer src="coast.js"></script><script defer src="site.js"></script>${page === 'home' ? '<script defer src="assets/vendor/gsap.min.js"></script><script defer src="bottle.js"></script><script defer src="lenis.js"></script><script defer src="motion.js"></script>' : ''}
+ <script defer src="coast.js"></script><script defer src="site.js"></script>${page === 'home' ? '<script defer src="assets/vendor/gsap.min.js"></script><script defer src="lenis.js"></script><script defer src="motion.js"></script>' : ''}
  </head>
  <body data-page="${page}" data-timezone="${me.zone}">
  ${header(page)}
