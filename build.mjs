@@ -95,7 +95,7 @@ function hero() {
         `<a href="${pathFor(p)}" aria-label="View ${p.name}" data-title="${p.name}">${image(p, 1, '', 'eager')}</a>`,
     )
     .join('')}</div>
-  <div class="dot-field"></div><canvas class="cloth" aria-hidden="true"></canvas>
+  <div class="dot-field"></div>
   <div class="clock">${me.location}. <time data-clock></time></div>
  </section>`
 }
@@ -245,6 +245,10 @@ function render(page, title, body, description = me.introduction) {
  <meta name="viewport" content="width=device-width, initial-scale=1">
  <title>${title}</title><meta name="description" content="${description}">
  <meta name="theme-color" content="#ffffff">
+ <link rel="canonical" href="https://aakash-dutta-portfolio.vercel.app/${folder}">
+ <meta property="og:title" content="${title}"><meta property="og:description" content="${description}">
+ <meta property="og:type" content="website"><meta property="og:image" content="https://aakash-dutta-portfolio.vercel.app/assets/projects/${page.startsWith("work/") ? page.slice(5) : "vaity"}/1.jpg">
+ <meta property="og:url" content="https://aakash-dutta-portfolio.vercel.app/${folder}">
  <link rel="icon" href="assets/favicon.svg">
  <link rel="preload" as="font" crossorigin href="assets/fonts/bricolage-400.woff2" type="font/woff2">
  <link rel="stylesheet" href="style.css">

@@ -2062,3 +2062,4 @@ html.lenis{scroll-behavior:auto;height:auto}
  .resume h1{font-size:27pt}
  .resume article{break-inside:avoid}
 }
+:focus-visible{outline:3px solid #0041cc;outline-offset:3px}.bottle:focus-visible{outline-offset:-4px}

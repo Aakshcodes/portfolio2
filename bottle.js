@@ -6,7 +6,7 @@ async function start(){
  const renderer=new T.WebGLRenderer({alpha:true,antialias:true})
  const {scene:model}=await new GLTFLoader().loadAsync('assets/dame.glb')
  const scene=new T.Scene(), camera=new T.PerspectiveCamera(32,1,.01,100)
- scene.environment=new T.PMREMGenerator(renderer).fromScene(new RoomEnvironment()).texture
+ scene.environment=new T.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0,.1,100,{size:64}).texture
  const box=new T.Box3().setFromObject(model), pivot=new T.Group()
  model.position.sub(box.getCenter(new T.Vector3()))
  pivot.add(model)
@@ -17,7 +17,7 @@ async function start(){
  view.className='bottle'
  view.tabIndex=0
  view.setAttribute('aria-label','VAITY / DAME perfume. Drag or use arrow keys to rotate.')
- renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.25))
  hero.append(view)
  function draw(){renderer.render(scene,camera)}
  new ResizeObserver(()=>{
