@@ -2052,3 +2052,4 @@ html.lenis{scroll-behavior:auto;height:auto}
 .viewer img{width:100%;height:68vh;object-fit:contain}
 .viewer div{display:flex;gap:1em;align-items:center;justify-content:center;flex-wrap:wrap}
 .viewer button{padding:.7em;text-decoration:underline}
+.drive{position:absolute;top:10px;left:10px;background:#10203ede;color:white;display:flex;align-items:center;gap:6px;font-size:14px;border-radius:6px}.drive button{min-width:44px;padding:12px;touch-action:none}.drive [aria-pressed=true]{background:#1452ee}

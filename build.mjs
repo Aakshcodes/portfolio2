@@ -74,6 +74,7 @@ const footer = `<footer><div class="foot-main wrap">${status}
  <div class="networks"><div class="mono">Find me on</div>${social}</div></div>
  <div class="credits wrap mono"><span>© 2026 ${me.name}</span><a href="privacy/index.html">Privacy</a><span>Designed and built by ${me.name}</span></div>
  <div class="seaside"><canvas width="320" height="144" aria-label="Pixel art of a coastal road with a corner shop, overhead wires and the sea beyond" role="img"></canvas>
+ <div class="drive"><button data-drive="-1" aria-label="Reverse blue car">←</button>Blue car<button data-drive="1" aria-label="Drive blue car">→</button><button id="rain" aria-pressed="false">Rain</button></div>
  <button class="sky-switch" aria-label="Switch to night">${svg('moon')}${svg('sun')}</button>
  <button class="pause" aria-label="Pause animation">${svg('pause')}${svg('play')}</button></div></footer>`
 function faq(items) {

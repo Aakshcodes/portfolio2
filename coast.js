@@ -612,6 +612,30 @@ function animateCoast(reduced) {
     beam(66)
     g.restore()
   }
+  let rain=false, xCar=38, speed=0, throttle=0
+  const weather=document.querySelector('#rain')
+  weather.onclick=()=>{
+    rain=!rain
+    weather.setAttribute('aria-pressed',rain)
+    update()
+  }
+  for(const key of document.querySelectorAll('[data-drive]')){
+    key.onpointerdown=e=>{
+      key.setPointerCapture(e.pointerId)
+      throttle=Number(key.dataset.drive)
+    }
+    key.onlostpointercapture=key.onblur=key.onkeyup=()=>throttle=0
+    key.onkeydown=e=>{
+      if(['ArrowLeft','ArrowRight'].includes(e.key)){
+        e.preventDefault()
+        throttle=e.key==='ArrowRight'?1:-1
+      }
+    }
+    key.onclick=()=>{
+      xCar=(xCar+Number(key.dataset.drive)*8+402)%362-40
+      draw()
+    }
+  }
   function draw() {
     world()
     const walker = ((t * 7 + 135) % 390) - 28
@@ -622,7 +646,11 @@ function animateCoast(reduced) {
     bike(((t * 23 + 66) % 525) - 15)
     bus(394 - ((t * 36 + 480) % 662))
     car(((t * 53 + 218) % 740) - 46, false)
-    car(((t * 53 + 618) % 740) - 46, true)
+    car(xCar,true)
+    if(rain){
+      box(0,0,320,144,"#102e5666")
+      for(let i=0;i<145;i++) box((i*83+320-t*23%320)%320,(i*37+t*(95+i%40))%144,1,3,"#d7f5ff99")
+    }
     if (dusk > 0) box(0, 100, 320, 44, 'rgba(12,12,56,' + dusk * 0.15 + ')')
     for (let i = bursts.length - 1; i >= 0; i--) {
       const { x, y, time } = bursts[i],
@@ -648,6 +676,8 @@ function animateCoast(reduced) {
     const dt = last ? Math.min(0.065, (now - last) / 1000) : 0
     last = now
     t += dt
+    speed+=(throttle*110-speed)*(1-Math.exp(-6*dt))
+    xCar=(xCar+speed*dt+402)%362-40
     dusk = Math.max(0, Math.min(1, dusk + (dark ? 1 : -1) * dt * 1.4))
     draw()
     raf = requestAnimationFrame(frame)
